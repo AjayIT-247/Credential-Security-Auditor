@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Unlock vault{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="eyebrow">LOCAL-FIRST SECURITY TOOL</p>
+  <h1>{% if vault_exists %}Unlock your vault{% else %}Create your encrypted vault{% endif %}</h1>
+  <p>Your master password derives the encryption key. It is not stored in the vault.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="master_password">Master password (12+ characters)</label>
+    <input id="master_password" name="master_password" type="password" minlength="12" required autocomplete="current-password">
+    <button type="submit">{% if vault_exists %}Unlock{% else %}Create vault{% endif %}</button>
+  </form>
+  <p class="muted">Important: If you forget the master password, the encrypted vault cannot be recovered. Keep a secure backup.</p>
+</section>
+{% endblock %}

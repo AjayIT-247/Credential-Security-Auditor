@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Password generator{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="eyebrow">PASSWORD HYGIENE</p>
+  <h1>Strong password generator</h1>
+  <p>Generated with Python's cryptographically secure <code>secrets</code> module.</p>
+  <div class="generated">{{ generated }}</div>
+  <button type="button" onclick="navigator.clipboard.writeText({{ generated|tojson }})">Copy password</button>
+  <p class="muted">This sample is generated in the local application. Store generated passwords in a reputable password manager.</p>
+</section>
+{% endblock %}
